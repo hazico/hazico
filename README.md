@@ -4,7 +4,16 @@ Mobile engineering leader. I build Android, iOS and Flutter apps, and the ESP32 
 
 This page is a portfolio of recent personal projects. Most of the source still lives in local repositories; each section links to a longer write-up.
 
----
+### AI-assisted engineering
+
+I actively use AI coding agents throughout my
+development workflow, from architecture and
+implementation to debugging, refactoring,
+automated testing and documentation.
+
+As a mobile engineering leader, I'm also exploring
+how agentic development can improve engineering
+productivity and software quality at team scale.
 
 ## Shot Dial
 
