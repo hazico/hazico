@@ -124,3 +124,24 @@ A pocket device that turns a 1.3" OLED into a calibrated measuring gauge. You la
 [Full write-up](projects/esp-key-cloner.md)
 
 *Photos of the device are still to come.*
+
+---
+
+## API Mocking & Flow-Capture Workbench
+
+A self-hosted API mocking, traffic recording, and scenario simulation tool for mobile applications.
+
+A development and testing workbench that sits between a mobile application and its backend, captures API traffic, and transforms recorded responses into reusable mocks. It supports user-specific scenarios, configurable network failures, response sequences, and automated test execution — without requiring changes to the mobile application's source code.
+
+**Tech:** Python · mitmproxy · WireMock · Node.js · JavaScript · Android, iOS, macOS, Windows
+
+**Highlights**
+- One-click mock creation from captured responses, and flow recording into reusable scenarios
+- User-specific scenarios, including different devices running different scenarios at once
+- Network delays, timeouts, connection failures, and custom HTTP status codes
+- Strict mode can prevent unmatched requests from reaching configured backend services
+- 11 automated test suites, with more than 200 checks in the last full run
+
+[Full write-up](projects/api-mock-workbench.md)
+
+*Screenshots are still to come.*
