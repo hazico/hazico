@@ -1,1 +1,115 @@
-# hazico
+# Hazi
+
+Mobile engineering leader. I build Android, iOS and Flutter apps, and the ESP32 firmware and backends that sit behind them — usually to solve a problem I actually have.
+
+This page is a portfolio of recent personal projects. Most of the source still lives in local repositories; each section links to a longer write-up.
+
+---
+
+## Shot Dial
+
+<p align="center">
+  <img src="assets/shot-dial/demo.gif" alt="Shot Dial running a live espresso shot, with the Flutter app showing the weight curve next to the machine" width="240" />
+</p>
+
+An espresso scale that learns when to tell you to stop.
+
+A self-built ESP32-C3 scale and companion Flutter app. The scale runs the whole shot on the device, predicts a STOP cue from the barista's reaction time and the machine's drip, and streams a live curve to the phone over Bluetooth LE.
+
+**Tech:** ESP32-C3 · C++ / PlatformIO · HX711 load cell · Bluetooth LE · Flutter / Dart · English and Hebrew
+
+**Highlights**
+- Hands-free shot flow, with a STOP cue that leads the target
+- Learns reaction time and drip from real shots
+- Tolerates a hand on the cup mid-pour
+- Android app used on a physical phone; iOS builds and runs in the simulator
+- About 176 Flutter tests, plus desktop C++ suites for the firmware logic
+
+[Full write-up](projects/shot-dial.md)
+
+---
+
+## Data Guard
+
+<p align="center">
+  <img src="assets/data-guard/feature.png" alt="Data Guard feature graphic: Secure, Distributed, Encrypted, by Thorium" width="640" />
+</p>
+
+<p align="center">
+  <img src="assets/data-guard/screenshot-sign-in.png" alt="Data Guard sign-in screen" width="200" />
+  &nbsp;
+  <img src="assets/data-guard/screenshot-files.png" alt="Data Guard My Files screen with encrypted documents and photos" width="200" />
+</p>
+
+Private, resilient storage for your most important files, using the cloud accounts you already have.
+
+Data Guard is an Android app that encrypts files on the phone before they leave it, then stores them in the Google Drive, OneDrive and Dropbox accounts you already use. If one cloud is breached, the provider cannot read the files. If one account is locked or goes down, the files still open.
+
+**Tech:** Android · listed on Google Play as Data Guard by Thorium (`com.thorium.app`)
+
+**Highlights**
+- Encryption happens on the device, before upload
+- Works with Google Drive, OneDrive and Dropbox — no new storage company
+- Built so a single unavailable cloud does not put the files out of reach
+
+[Get Data Guard on Google Play](https://play.google.com/store/apps/details?id=com.thorium.app) · [Full write-up](projects/data-guard.md)
+
+---
+
+## ReefOS
+
+Safety-critical control for a live reef aquarium.
+
+ESP32 firmware, wireless modules and field-diagnostics tooling for a 70 L saltwater tank. Auto-top-off is treated as a safety system: independent limits bound every fill, every known failure class has a detector, and the controller reports *why* something happened, not only that it happened. The core controller and wireless pump module are in continuous service on a live tank.
+
+**Tech:** ESP32 / ESP32-C3 · C++17 · FreeRTOS · ESP-NOW · Firebase · Telegram · KiCad
+
+**Highlights**
+- Layered fill limits, leak detection and an emergency stop that survives reboots
+- ReefLink protocol: HTTP for config and OTA, ESP-NOW for dose commands
+- Remote crash forensics when the box is sealed and USB is not an option
+- ~24k lines across two firmwares, two libraries and a dashboard · 258 host-side unit tests, all passing
+
+[Full write-up](projects/reefos.md)
+
+*Photos of the controller, modules and dashboard are still to come.*
+
+---
+
+## LinkGuard
+
+An Android app that checks every link before the browser opens it, deciding most links on the device in milliseconds.
+
+LinkGuard registers as a browser. Once it is the default, every `http`/`https` link tapped in SMS, chat or email is checked first: an on-device engine runs with no network access, and links it cannot clear get up to three second opinions in parallel. Dangerous schemes are blocked with no override.
+
+**Tech:** Kotlin · Jetpack Compose · Coroutines · Retrofit / OkHttp · Ed25519 · 139 JVM unit tests
+
+**Highlights**
+- On-device engine: canonicalization compatible with Google's Safe Browsing reference, structural traps, hashed allow/block lists, explainable scoring
+- Unwraps known Gmail, Google, Facebook, YouTube and Outlook link wrappers, then checks the real destination
+- Fail-closed design: a parse error or blown time budget can only raise the risk tier, never lower it
+- Pre-release (version 1.1.1); not on the Play Store yet
+
+[Full write-up](projects/link-guard.md)
+
+*App screenshots are still to come.*
+
+---
+
+## C3 Key Copier
+
+A handheld optical key decoder on an ESP32-C3.
+
+A pocket device that turns a 1.3" OLED into a calibrated measuring gauge. You lay a key on the screen, line up a drawn outline with its edge, and get the key's bitting code. The device can also export the key as text, JSON and a parametric OpenSCAD model. It is a working prototype; the primary formats have been tested on hardware.
+
+**Tech:** ESP32-C3 · C++ / PlatformIO · SH1106 OLED · EC11 encoder · OpenSCAD
+
+**Highlights**
+- 17 key formats from 12 manufacturers, drawn at true physical size
+- A parametric editor for single-sided keys that are not in the catalog
+- USB export to JSON, OpenSCAD and a command line for the open-source keygen project
+- Intended for keys you own or are authorized to work with
+
+[Full write-up](projects/esp-key-cloner.md)
+
+*Photos of the device are still to come.*
