@@ -67,6 +67,10 @@ Data Guard is an Android app that encrypts files on the phone before they leave 
 
 ## ReefOS
 
+<p align="center">
+  <img src="assets/reefos/controller.jpg" alt="ReefOS controller on the tank" width="480" />
+</p>
+
 Safety-critical control for a live reef aquarium.
 
 ESP32 firmware, wireless modules and field-diagnostics tooling for a 70 L saltwater tank. Auto-top-off is treated as a safety system: independent limits bound every fill, every known failure class has a detector, and the controller reports *why* something happened, not only that it happened. The core controller and wireless pump module are in continuous service on a live tank.
@@ -80,8 +84,6 @@ ESP32 firmware, wireless modules and field-diagnostics tooling for a 70 L saltwa
 - ~24k lines across two firmwares, two libraries and a dashboard · 258 host-side unit tests, all passing
 
 [Full write-up](projects/reefos.md)
-
-*Photos of the controller, modules and dashboard are still to come.*
 
 ---
 
