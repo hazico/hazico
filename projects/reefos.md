@@ -4,7 +4,11 @@
 
 > Animals in a live tank depend on this code around the clock. Every design decision below starts from one question: *when this part fails, does the tank stay safe?*
 
-*Photos of the controller, modules and dashboard have not been added yet.*
+<p align="center">
+  <img src="../assets/reefos/controller.jpg" alt="ReefOS controller on the tank" width="480" />
+  <br />
+  <em>ReefOS controller on the tank</em>
+</p>
 
 | | |
 |---|---|
