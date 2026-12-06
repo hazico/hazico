@@ -145,3 +145,26 @@ A development and testing workbench that sits between a mobile application and i
 [Full write-up](projects/api-mock-workbench.md)
 
 *Screenshots are still to come.*
+
+---
+
+## Autonomous Mobile QA Agent
+
+An experimental, self-hosted AI agent architecture for Android UI testing.
+
+> **Status: Early implementation.** Two core modules have been implemented and tested. The device automation, planning, execution, and reporting pipeline remains under development.
+
+The goal is to transform a plain-language instruction such as *"test the account settings screen"* into an exploratory defect report, a replayable regression test, and pass/fail verdicts against written acceptance criteria.
+
+**Tech:** Python 3.11+ · ADB · accessibility-based automation · Android · planned self-hosted OpenAI-compatible inference
+
+**Highlights**
+- Perception module turns an accessibility hierarchy into a compact screen representation with stable selectors; implemented and unit-tested
+- Deterministic log analysis for crashes, ANRs, unhandled exceptions, and layout-overflow diagnostics
+- The language model is meant to author the test plan and judge subjective outcomes, not control every device action
+- 34 automated tests, all passing, on 396 lines of implementation and no third-party dependencies in the implemented modules
+- Device automation, planning, execution, and reporting are designed but not built; release-build accessibility is not yet verified on a device
+
+[Full write-up](projects/mobile-qa-agent.md)
+
+*Screenshots are still to come.*
